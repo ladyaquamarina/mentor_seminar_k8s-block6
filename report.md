@@ -1100,3 +1100,105 @@ REVISION	UPDATED                 	STATUS    	CHART     	APP VERSION	DESCRIPTION
 ![Hextris](hextris.jpg)
 
 ![Floppy Bird](floppy.jpg)
+
+Испытательный namespace: `k8s-homework-6-floppy`. Ниже — фактические команды и их выводы; ненулевой exit означает ошибку или ожидаемый отказ при эксперименте.
+
+```text
+$ kubectl create namespace k8s-homework-6-floppy
+namespace/k8s-homework-6-floppy created
+```
+
+```text
+$ helm -n k8s-homework-6-floppy install floppy-test /var/folders/_3/j6gzvjds3cv49658jt151yhh0000gn/T/floppy-old-54c53yhr/floppy-chart
+NAME: floppy-test
+LAST DEPLOYED: Sun Dec 20 23:17:56 2026
+NAMESPACE: k8s-homework-6-floppy
+STATUS: deployed
+REVISION: 1
+DESCRIPTION: Install complete
+TEST SUITE: None
+```
+
+```text
+$ helm -n k8s-homework-6-floppy install floppy-prod /var/folders/_3/j6gzvjds3cv49658jt151yhh0000gn/T/floppy-old-54c53yhr/floppy-chart -f /var/folders/_3/j6gzvjds3cv49658jt151yhh0000gn/T/floppy-old-54c53yhr/floppy-chart/values-prod.yaml
+NAME: floppy-prod
+LAST DEPLOYED: Sun Dec 20 23:17:56 2026
+NAMESPACE: k8s-homework-6-floppy
+STATUS: deployed
+REVISION: 1
+DESCRIPTION: Install complete
+TEST SUITE: None
+```
+
+```text
+$ kubectl -n k8s-homework-6-floppy rollout status deployment/floppy-prod --timeout=150s
+Waiting for deployment "floppy-prod" rollout to finish: 0 of 2 updated replicas are available...
+Waiting for deployment "floppy-prod" rollout to finish: 1 of 2 updated replicas are available...
+deployment "floppy-prod" successfully rolled out
+```
+
+```text
+$ helm -n k8s-homework-6-floppy list
+NAME       	NAMESPACE            	REVISION	UPDATED                             	STATUS  	CHART       	APP VERSION
+floppy-prod	k8s-homework-6-floppy	1       	2026-12-20 23:17:56.715263 +0300 MSK	deployed	floppy-0.1.0	1.0        
+floppy-test	k8s-homework-6-floppy	1       	2026-12-20 23:17:56.56798 +0300 MSK 	deployed	floppy-0.1.0	1.0
+```
+
+```text
+$ helm -n k8s-homework-6-floppy upgrade floppy-prod /Users/marina/development/ucheba/mentor_seminar_module_2.2/k8s-block6-students/templates/floppy-chart -f /Users/marina/development/ucheba/mentor_seminar_module_2.2/k8s-block6-students/templates/floppy-chart/values-prod.yaml
+Release "floppy-prod" has been upgraded. Happy Helming!
+NAME: floppy-prod
+LAST DEPLOYED: Sun Dec 20 23:17:57 2026
+NAMESPACE: k8s-homework-6-floppy
+STATUS: deployed
+REVISION: 2
+DESCRIPTION: Upgrade complete
+TEST SUITE: None
+```
+
+```text
+$ kubectl -n k8s-homework-6-floppy rollout status deployment/floppy-prod --timeout=150s
+Waiting for deployment "floppy-prod" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "floppy-prod" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "floppy-prod" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "floppy-prod" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "floppy-prod" rollout to finish: 1 old replicas are pending termination...
+deployment "floppy-prod" successfully rolled out
+```
+
+```text
+$ helm -n k8s-homework-6-floppy history floppy-prod
+REVISION	UPDATED                 	STATUS    	CHART       	APP VERSION	DESCRIPTION     
+1       	Sun Dec 20 23:17:56 2026	superseded	floppy-0.1.0	1.0        	Install complete
+2       	Sun Dec 20 23:17:57 2026	deployed  	floppy-0.1.0	1.1        	Upgrade complete
+```
+
+```text
+$ helm -n k8s-homework-6-floppy rollback floppy-prod 1
+Rollback was a success! Happy Helming!
+```
+
+```text
+$ kubectl -n k8s-homework-6-floppy rollout status deployment/floppy-prod --timeout=150s
+Waiting for deployment "floppy-prod" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "floppy-prod" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "floppy-prod" rollout to finish: 2 old replicas are pending termination...
+Waiting for deployment "floppy-prod" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "floppy-prod" rollout to finish: 1 old replicas are pending termination...
+deployment "floppy-prod" successfully rolled out
+```
+
+```text
+$ helm -n k8s-homework-6-floppy history floppy-prod
+REVISION	UPDATED                 	STATUS    	CHART       	APP VERSION	DESCRIPTION     
+1       	Sun Dec 20 23:17:56 2026	superseded	floppy-0.1.0	1.0        	Install complete
+2       	Sun Dec 20 23:17:57 2026	superseded	floppy-0.1.0	1.1        	Upgrade complete
+3       	Sun Dec 20 23:18:00 2026	deployed  	floppy-0.1.0	1.0        	Rollback to 1
+```
+
+```text
+$ helm -n k8s-homework-6-floppy list
+NAME       	NAMESPACE            	REVISION	UPDATED                             	STATUS  	CHART       	APP VERSION
+floppy-prod	k8s-homework-6-floppy	3       	2026-12-20 23:18:00.241959 +0300 MSK	deployed	floppy-0.1.0	1.0        
+floppy-test	k8s-homework-6-floppy	1       	2026-12-20 23:17:56.56798 +0300 MSK 	deployed	floppy-0.1.0	1.0
+```
