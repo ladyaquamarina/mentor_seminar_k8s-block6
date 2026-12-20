@@ -1202,3 +1202,21 @@ NAME       	NAMESPACE            	REVISION	UPDATED                             	
 floppy-prod	k8s-homework-6-floppy	3       	2026-12-20 23:18:00.241959 +0300 MSK	deployed	floppy-0.1.0	1.0        
 floppy-test	k8s-homework-6-floppy	1       	2026-12-20 23:17:56.56798 +0300 MSK 	deployed	floppy-0.1.0	1.0
 ```
+
+## Разминка 1. helm create
+
+```text
+Creating /tmp/k8s-helm-create.Dv1YIf/demo-chart
+demo-chart/.helmignore
+demo-chart/Chart.yaml
+demo-chart/templates/NOTES.txt
+demo-chart/templates/_helpers.tpl
+demo-chart/templates/deployment.yaml
+demo-chart/templates/hpa.yaml
+demo-chart/templates/httproute.yaml
+demo-chart/templates/ingress.yaml
+demo-chart/templates/service.yaml
+demo-chart/templates/serviceaccount.yaml
+demo-chart/templates/tests/test-connection.yaml
+demo-chart/values.yaml
+```
