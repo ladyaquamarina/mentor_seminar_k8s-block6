@@ -1,0 +1,11 @@
+# Сборка игрового образа Hextris.
+#
+# Перед сборкой склонируйте статику игры рядом с этим файлом:
+#
+#   git clone https://github.com/Hextris/hextris.git
+
+FROM nginx:1.27-alpine
+
+COPY hextris/ /usr/share/nginx/html/
+
+EXPOSE 80

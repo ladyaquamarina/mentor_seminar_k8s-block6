@@ -1,0 +1,24 @@
+# ============================================================
+# Шаблон к заданию 1. «Голый» манифест: Service для DEV
+# ============================================================
+
+apiVersion: v1
+kind: Service
+
+metadata:
+  name: calc-app
+  namespace: demo-prod
+
+spec:
+  type: ClusterIP
+  selector:
+    app: calc
+  ports:
+    - port: 80
+      targetPort: 5000       # 5000
+
+# ------------------------------------------------------------
+#   kubectl apply -f raw/service-dev.yaml
+#   kubectl port-forward svc/calc-app 8081:80 -n demo-prod &
+#   curl http://localhost:8081/version
+# ------------------------------------------------------------

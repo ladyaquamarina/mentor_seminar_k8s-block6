@@ -1,0 +1,32 @@
+# ============================================================
+# Шаблон к заданию 6. Скелет чарта игры: templates/deployment.yaml
+# ------------------------------------------------------------
+# Имя объектов — имя РЕЛИЗА (.Release.Name): тогда два релиза
+# одного чарта не конфликтуют. Общих helpers тут нет — чарт
+# сознательно минимальный.
+# ============================================================
+
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: {{ .Release.Name }}
+  labels:
+    app: {{ .Release.Name }}
+
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: {{ .Release.Name }}
+  template:
+    metadata:
+      labels:
+        app: {{ .Release.Name }}
+    spec:
+      containers:
+        - name: game
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          ports:
+            - containerPort: 80

@@ -1,0 +1,19 @@
+# ============================================================
+# Шаблон к заданию 2. Скелет чарта: templates/configmap.yaml
+# ------------------------------------------------------------
+# Конфигурация приложения — тоже из values. APP_VERSION берём
+# из Chart.yaml: версия приложения живёт в одном месте.
+# ============================================================
+
+apiVersion: v1
+kind: ConfigMap
+
+metadata:
+  name: {{ include "calc.fullname" . }}
+  labels:
+    {{- include "calc.labels" . | nindent 4 }}
+
+data:
+  APP_ENV: {{ .Values.env | quote }}        # .Values.env
+  APP_VERSION: {{ .Chart.AppVersion | quote }}     # .Chart.AppVersion
+  DATA_DIR: "/data"

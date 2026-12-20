@@ -1,0 +1,15 @@
+# ============================================================
+# Шаблон к заданию 3. Значения для окружения DEV
+# ------------------------------------------------------------
+# Переопределяет values.yaml чарта:
+#   helm install calc-dev ./calc-chart -f calc-chart/values-dev.yaml
+# ============================================================
+
+replicaCount: 1           # 1
+env: dev                    # dev
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 5000
+persistence:
+  enabled: false
